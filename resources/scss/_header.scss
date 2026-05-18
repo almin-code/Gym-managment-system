@@ -1,0 +1,43 @@
+@use "variables";
+
+header {
+    padding: 10px 0;
+    background-color: rgba($color: variables.$white, $alpha: 0.1);
+    position: fixed;
+    top: 10px;
+    left: 20px;
+    right: 20px;
+    border-radius: 10px;
+    > .container {
+        max-width: 100%;
+        padding: 0px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .logo {
+            img {
+                max-width: 100px;
+                border-radius: 20px;
+            }
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            a {
+                color: variables.$white;
+                font-size: 14px;
+                font-weight: 500;
+                text-decoration: none;
+
+                &.btn-primary {
+                    padding: 11px 23px;
+                    color: variables.$black;
+                    line-height: 2;
+                }
+            }
+        }
+    }
+}

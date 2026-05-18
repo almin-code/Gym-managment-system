@@ -1,0 +1,477 @@
+@use "variables";
+@use "typography";
+@use "btn";
+@use "header";
+
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: variables.$black;
+}
+
+img {
+    max-width: 100%;
+}
+
+.success-message {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 40px;
+    background-color: rgba($color: green, $alpha: 0.2);
+    border: 1px solid rgba($color: green, $alpha: 0.8);
+    border-radius: 10px;
+    font-size: 17px;
+    line-height: 25px;
+    color: green;
+}
+
+.container {
+    width: 100%;
+    max-width: calc(100% - 60px);
+    margin: auto;
+    padding: 0px 10px;
+}
+
+.error {
+    color: red;
+}
+
+.expired {
+    color: red;
+    background-color: rgba($color: variables.$red, $alpha: 0.2);
+    border: 1px solid variables.$red;
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+.not_expired {
+    color: green;
+    background-color: rgba($color: green, $alpha: 0.2);
+    border: 1px solid green;
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+.home-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background-color: variables.$black;
+
+    .form-wrapper {
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        border: 1px solid rgba(variables.$white, 0.1);
+        padding: 40px;
+        border-radius: 15px;
+
+        h1 {
+            color: variables.$white;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+    }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+
+    > div {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+
+        label {
+            font-size: 17px;
+            line-height: 25px;
+            color: variables.$white;
+            font-weight: 600;
+        }
+        .file-zone {
+            display: flex;
+            flex-direction: column;
+            min-height: 70px;
+            background-color: rgba(variables.$white, 0.04);
+            border: 0.1px solid rgb(39, 39, 39);
+            border-radius: 8px;
+            color: variables.$white;
+            position: relative;
+            cursor: pointer;
+
+            input {
+                cursor: pointer;
+            }
+
+            img {
+                max-width: 32px;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                opacity: 0.2;
+            }
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        input[type="date"] {
+            padding-right: 20px;
+        }
+
+        input[type="file"] {
+            opacity: 1;
+            height: 70px;
+        }
+
+        button {
+            background-color: variables.$yellow;
+            min-height: 50px;
+            color: variables.$black;
+            font-size: 18px;
+            line-height: 25px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        &.basic-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            > div {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+            }
+        }
+    }
+}
+
+input,
+select {
+    background-color: rgba(variables.$white, 0.04);
+    border: 0.1px solid rgb(39, 39, 39);
+    border-radius: 8px;
+    min-height: 50px;
+    color: variables.$white;
+    padding-left: 20px;
+    font-size: 17px;
+    option {
+        color: variables.$black;
+    }
+}
+
+.dashboard-section {
+    padding: 60px 0px;
+    overflow: hidden;
+
+    .container {
+        height: 100%;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 500px 1fr;
+        gap: 30px;
+        height: 100%;
+
+        .dashboard-item {
+            background-color: rgba($color: variables.$white, $alpha: 0.05);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba($color: variables.$white, $alpha: 0.5);
+            max-height: 693px;
+
+            h3 {
+                color: variables.$white;
+                margin-bottom: 40px;
+            }
+
+            .wrapper-heading {
+                margin-bottom: 5px;
+            }
+
+            .all-items {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+                height: 100%;
+
+                .trainers {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                    height: 100%;
+                    overflow-y: auto;
+                    padding-right: 15px;
+                    .user-card {
+                        background-color: rgba($color: variables.$white, $alpha: 0.05);
+                        padding: 20px;
+                        border-radius: 20px;
+                        border: 1px solid rgba($color: variables.$white, $alpha: 0.5);
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+
+                        .btns-wrapper {
+                            margin-left: auto;
+
+                            button {
+                                padding-left: 13px;
+                                padding-right: 13px;
+                                background-color: red;
+                                font-size: 14px;
+                            }
+                        }
+
+                        img {
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 50%;
+                            object-fit: cover;
+                        }
+
+                        h5 {
+                            color: variables.$white;
+                        }
+
+                        p {
+                            color: rgba($color: variables.$white, $alpha: 0.3);
+                        }
+                    }
+                }
+
+                .users-wrapper {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+                    height: 100%;
+                    overflow-y: auto;
+                    padding-right: 15px;
+                    .user-card {
+                        background-color: rgba($color: variables.$white, $alpha: 0.05);
+                        padding: 20px;
+                        border-radius: 20px;
+                        border: 1px solid rgba($color: variables.$white, $alpha: 0.5);
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+
+                        .btns-wrapper {
+                            margin-left: auto;
+
+                            button {
+                                padding-left: 13px;
+                                padding-right: 13px;
+                                background-color: red;
+                                font-size: 14px;
+                            }
+                        }
+
+                        img {
+                            width: 40px;
+                            height: 40px;
+                            border-radius: 50%;
+                            object-fit: cover;
+                        }
+
+                        h5 {
+                            color: variables.$white;
+                        }
+
+                        p {
+                            color: rgba($color: variables.$white, $alpha: 0.3);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .register-user-grid {
+        display: grid;
+        grid-template-columns: 1fr 600px;
+        gap: 60px;
+        height: 100%;
+
+        > div {
+            height: 100%;
+            min-height: 0;
+            max-height: 100%;
+            overflow: hidden;
+            .image-wrapper {
+                height: 100%;
+                overflow: hidden;
+                img {
+                    width: 100%;
+                    object-fit: cover;
+                    border-radius: 10px;
+                    max-height: 100%;
+                }
+            }
+
+            .form-wrapper {
+                background-color: rgba($color: variables.$white, $alpha: 0.05);
+                padding: 40px;
+                border-radius: 20px;
+                border: 1px solid rgba($color: variables.$white, $alpha: 0.5);
+                height: 100%;
+
+                .basic-info-grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 32px;
+
+                    div {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 3px;
+                    }
+                }
+            }
+        }
+    }
+
+    .user-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        width: 100%;
+        height: 100%;
+
+        .user-wrapper {
+            background-color: rgba($color: variables.$white, $alpha: 0.05);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba($color: variables.$white, $alpha: 0.5);
+            max-height: 693px;
+            height: 100%;
+
+            .image-wrapper {
+                max-width: 256px;
+                max-height: 256px;
+                min-width: 256px;
+                min-height: 256px;
+                overflow: hidden;
+                border-radius: 50%;
+                border: 5px solid variables.$yellow;
+
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
+                    height: 256px;
+                    object-fit: cover;
+                }
+            }
+
+            .buttons-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: start;
+                gap: 16px;
+                margin-top: 24px;
+
+                &.update-delete {
+                    flex-direction: column;
+                    align-items: start;
+                }
+
+                .hidden-file-input-wrapper {
+                    height: 0px;
+                    overflow: hidden;
+                    transition: 300ms;
+                }
+
+                button {
+                    max-width: fit-content;
+
+                    &.danger {
+                        background-color: variables.$red;
+                    }
+                }
+            }
+
+            .user-basic-info {
+                display: flex;
+                align-items: stretch;
+                gap: 100px;
+
+                .user-info-content {
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: start;
+                    gap: 60px;
+                    div {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 14px;
+                    }
+                }
+
+                p {
+                    color: rgba($color: variables.$white, $alpha: 0.8);
+                }
+            }
+
+            .user-plans-wrapper {
+                padding-top: 56px;
+
+                h4 {
+                    color: rgba($color: variables.$white, $alpha: 0.99);
+                }
+            }
+
+            .plans-items {
+                display: flex;
+                align-items: center;
+                gap: 32px;
+                width: 100%;
+                .plans-wrapper {
+                    flex: 1;
+                    margin-top: 15px;
+
+                    h5 {
+                        color: variables.$white;
+                        margin-bottom: 5px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.update-basic-user {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.upgrade-plan {
+    h4 {
+        color: variables.$white;
+        margin-top: 20px;
+    }
+}
+
+.pdf-wrapper {
+    margin-top: 20px;
+    h4 {
+        color: variables.$white;
+    }
+}

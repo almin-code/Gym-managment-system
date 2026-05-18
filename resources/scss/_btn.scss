@@ -1,0 +1,22 @@
+@use "variables";
+
+.btn-primary {
+    background-color: variables.$yellow;
+    min-height: 50px;
+    color: variables.$black;
+    font-size: 18px;
+    line-height: 25px;
+    font-weight: 500;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 300ms;
+    text-decoration: none;
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 1px 4px 15px 0px rgba(219, 219, 18, 0.32);
+        -webkit-box-shadow: 1px 4px 15px 0px rgba(219, 219, 18, 0.32);
+        -moz-box-shadow: 1px 4px 15px 0px rgba(219, 219, 18, 0.32);
+    }
+}

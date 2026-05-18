@@ -1,0 +1,21 @@
+Gym managment system
+
+Admin login
+Samo admin moze da dodaje korisnike
+lista korisnika
+korisnik sadrzi
+-ime i prezime
+-email
+-Sliku
+-traning plan
+-trenera
+-svoj pdf file sa podacima
+-aktivna clanarina
+-tip paketa (pocetni, srednji, napredni)
+-ROLE admin ili user
+
+Admin moze da radi ceo CRUD sa memberima
+Admin moze da radi ceo CRUD sa trenerima
+Admin moze natknadno da dodaje trenera memeberu
+
+Cela app treba da ima ok design sa responsive.
